@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEXIT - Sign Up</title>
+    <meta name="description" content="Create a new FLEXIT account to start your streaming journey.">
+    <!-- Link to Google Fonts for custom typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@770&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Link to custom CSS for variables and animations -->
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind to use custom colors and fonts
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'flexit-primary': '#1A2C2C', // Deep Dark Green
+                        'flexit-secondary': '#8B4513', // Warm Brown
+                        'flexit-accent': '#F5F5DC', // Soft Beige
+                        'flexit-background': '#121A1A', // Near-black green tone
+                        'flexit-text-light': '#F5F5DC', // Beige / off-white
+                        'flexit-text-dark': '#1A2C2C' // Deep Dark Green
+                    },
+                    fontFamily: {
+                        'heading': ['"Playfair Display"', 'serif'], // Cinematic serif for headings
+                        'script': ['"Dancing Script"', 'cursive'], // Script font for accents/logo
+                        'body': ['Roboto', 'sans-serif'] // Clean sans-serif for body text
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Define keyframe animation for page fade-in */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Apply fade-in animation to the body */
+        body {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-flexit-background text-flexit-text-light font-body min-h-screen flex flex-col items-center justify-center p-4">
+    <!-- Main container for the signup form -->
+    <div class="bg-flexit-primary p-8 rounded-lg shadow-xl w-full max-w-md border border-flexit-secondary">
+        <!-- Application logo/title for the signup page -->
+        <h1 class="font-script text-5xl text-flexit-accent text-center mb-6">
+            <!-- The main heading for the signup form, using the script font -->
+            FLEXIT
+        </h1>
+        <!-- Subtitle for the signup form -->
+        <h2 class="font-heading text-2xl text-flexit-text-light text-center mb-8">
+            <!-- A secondary heading for the signup form -->
+            Create your account
+        </h2>
+        <!-- Signup form -->
+        <form id="signupForm" class="space-y-6">
+            <!-- Form element for user registration -->
+            <div>
+                <!-- Container for the username input field -->
+                <label for="username" class="block text-flexit-text-light text-sm font-bold mb-2">
+                    <!-- Label for the username input -->
+                    Username
+                </label>
+                <input type="text" id="username" name="username" class="flexit-input" placeholder="Choose a username" required>
+                <!-- Input field for the username -->
+            </div>
+            <div>
+                <!-- Container for the password input field -->
+                <label for="password" class="block text-flexit-text-light text-sm font-bold mb-2">
+                    <!-- Label for the password input -->
+                    Password
+                </label>
+                <input type="password" id="password" name="password" class="flexit-input" placeholder="Create a password" required>
+                <!-- Input field for the password -->
+            </div>
+            <div>
+                <!-- Container for the confirm password input field -->
+                <label for="confirmPassword" class="block text-flexit-text-light text-sm font-bold mb-2">
+                    <!-- Label for the confirm password input -->
+                    Confirm Password
+                </label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="flexit-input" placeholder="Confirm your password" required>
+                <!-- Input field to confirm the password -->
+            </div>
+            <button type="submit" class="flexit-button flexit-button-primary w-full">
+                <!-- Submit button for the signup form -->
+                Sign Up
+            </button>
+        </form>
+        <!-- Link to the login page -->
+        <p class="text-center text-sm text-flexit-text-light mt-6">
+            <!-- Text prompting users to log in if they already have an account -->
+            Already have an account? <a href="login.html" class="text-flexit-accent hover:underline">Login</a>
+        </p>
+    </div>
+
+    <!-- Link to the authentication JavaScript file -->
+    <script src="./js/auth.js"></script>
+    <script>
+        // Get the signup form element by its ID
+        const signupForm = document.getElementById('signupForm');
+        // Add an event listener for the form submission
+        signupForm.addEventListener('submit', function(event) {
+            // Prevent the default form submission behavior
+            event.preventDefault();
+            // Get the username input value
+            const username = document.getElementById('username').value;
+            // Get the password input value
+            const password = document.getElementById('password').value;
+            // Get the confirm password input value
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                // Alert the user if passwords do not match
+                alert('Passwords do not match!');
+                // Exit the function if passwords don't match
+                return;
+            }
+            // Call the signupUser function from auth.js with the input values
+            signupUser(username, password);
+        });
+    </script>
+</body>
+</html>

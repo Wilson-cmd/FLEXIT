@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEXIT - Select Profile</title>
+    <meta name="description" content="Choose your viewing profile on FLEXIT to personalize your experience.">
+    <!-- Link to Google Fonts for custom typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@770&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Link to custom CSS for variables and animations -->
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind to use custom colors and fonts
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'flexit-primary': '#1A2C2C', // Deep Dark Green
+                        'flexit-secondary': '#8B4513', // Warm Brown
+                        'flexit-accent': '#F5F5DC', // Soft Beige
+                        'flexit-background': '#121A1A', // Near-black green tone
+                        'flexit-text-light': '#F5F5DC', // Beige / off-white
+                        'flexit-text-dark': '#1A2C2C' // Deep Dark Green
+                    },
+                    fontFamily: {
+                        'heading': ['"Playfair Display"', 'serif'], // Cinematic serif for headings
+                        'script': ['"Dancing Script"', 'cursive'], // Script font for accents/logo
+                        'body': ['Roboto', 'sans-serif'] // Clean sans-serif for body text
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Define keyframe animation for page fade-in */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Apply fade-in animation to the body */
+        body {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-flexit-background text-flexit-text-light font-body min-h-screen flex flex-col items-center justify-center p-4">
+    <!-- Main container for the profile selection -->
+    <div class="text-center">
+        <!-- Application logo/title for the profile page -->
+        <h1 class="font-script text-6xl text-flexit-accent mb-8">
+            <!-- The main heading for the profile selection, using the script font -->
+            FLEXIT
+        </h1>
+        <!-- Subtitle for profile selection -->
+        <h2 class="font-heading text-3xl text-flexit-text-light mb-12">
+            <!-- A secondary heading prompting the user to choose a profile -->
+            Who's watching?
+        </h2>
+        <!-- Container for profiles -->
+        <div id="profilesContainer" class="flex flex-wrap justify-center gap-8 mb-12">
+            <!-- This div will be populated dynamically with profile cards -->
+        </div>
+        <!-- Button to manage profiles -->
+        <button id="manageProfilesBtn" class="flexit-button flexit-button-secondary">
+            <!-- Button to navigate to a profile management section (placeholder) -->
+            Manage Profiles
+        </button>
+    </div>
+
+    <!-- Link to data and authentication JavaScript files -->
+    <script src="./js/data.js"></script>
+    <script src="./js/auth.js"></script>
+    <script>
+        // Get the container where profiles will be displayed
+        const profilesContainer = document.getElementById('profilesContainer');
+
+        // Function to render profile cards on the page
+        function renderProfiles() {
+            // Clear any existing content in the container
+            profilesContainer.innerHTML = '';
+            // Iterate over each profile defined in the data.js file
+            profilesData.forEach(profile => {
+                // Create a new div element for each profile card
+                const profileCard = document.createElement('div');
+                // Add Tailwind CSS classes for styling the profile card
+                profileCard.className = 'flex flex-col items-center cursor-pointer group focus:outline-none focus:ring-2 focus:ring-flexit-accent rounded-lg p-2 transition-transform duration-300 hover:scale-105';
+                // Set the tabindex to 0 to make the profile card keyboard focusable
+                profileCard.setAttribute('tabindex', '0');
+                // Set a data attribute to store the profile ID
+                profileCard.dataset.profileId = profile.id;
+
+                // Set the inner HTML of the profile card with an avatar and name
+                profileCard.innerHTML = `
+                    <!-- Profile avatar image -->
+                    <img src="${profile.avatar}" alt="${profile.name}'s avatar" class="w-32 h-32 rounded-lg object-cover border-4 border-flexit-secondary group-hover:border-flexit-accent transition-colors duration-300">
+                    <!-- Profile name -->
+                    <span class="mt-4 text-xl text-flexit-text-light group-hover:text-flexit-accent transition-colors duration-300 font-heading">
+                        ${profile.name}
+                    </span>
+                `;
+                // Append the created profile card to the profiles container
+                profilesContainer.appendChild(profileCard);
+
+                // Add a click event listener to each profile card
+                profileCard.addEventListener('click', () => {
+                    // Select the profile using its ID and redirect to the home page
+                    selectProfile(profile.id);
+                });
+                // Add a keydown event listener for accessibility (Enter key)
+                profileCard.addEventListener('keydown', (event) => {
+                    // Check if the pressed key is Enter
+                    if (event.key === 'Enter') {
+                        // Select the profile using its ID and redirect to the home page
+                        selectProfile(profile.id);
+                    }
+                });
+            });
+        }
+
+        // Function to handle profile selection
+        function selectProfile(profileId) {
+            // Store the selected profile ID in localStorage
+            localStorage.setItem('currentProfileId', profileId);
+            // Redirect the user to the home page
+            window.location.href = 'home.html';
+        }
+
+        // Check if a user is logged in, otherwise redirect to login page
+        // This ensures only authenticated users can select a profile
+        if (!localStorage.getItem('currentUser')) {
+            // If no current user is found, redirect to the login page
+            window.location.href = 'login.html';
+        }
+
+        // Render profiles when the page loads
+        document.addEventListener('DOMContentLoaded', renderProfiles);
+    </script>
+</body>
+</html>

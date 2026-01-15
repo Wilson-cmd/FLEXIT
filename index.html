@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEXIT - Your Ultimate Streaming Experience</title>
+    <meta name="description" content="FLEXIT offers a premium streaming experience with a wide selection of movies and shows. Login or sign up to start watching.">
+    <!-- Link to Google Fonts for custom typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@770&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Link to custom CSS for variables and animations -->
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind to use custom colors and fonts
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'flexit-primary': '#1A2C2C', // Deep Dark Green
+                        'flexit-secondary': '#8B4513', // Warm Brown
+                        'flexit-accent': '#F5F5DC', // Soft Beige
+                        'flexit-background': '#121A1A', // Near-black green tone
+                        'flexit-text-light': '#F5F5DC', // Beige / off-white
+                        'flexit-text-dark': '#1A2C2C' // Deep Dark Green
+                    },
+                    fontFamily: {
+                        'heading': ['"Playfair Display"', 'serif'], // Cinematic serif for headings
+                        'script': ['"Dancing Script"', 'cursive'], // Script font for accents/logo
+                        'body': ['Roboto', 'sans-serif'] // Clean sans-serif for body text
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Apply custom scrollbar styles */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Define keyframe animation for page fade-in */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Apply fade-in animation to the body */
+        body {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-flexit-background text-flexit-text-light font-body min-h-screen flex flex-col justify-center items-center p-8">
+    <!-- Main container for the landing page content -->
+    <main class="text-center max-w-4xl w-full">
+        <!-- Application title/logo -->
+        <h1 class="font-script text-7xl md:text-8xl text-flexit-accent mb-8 leading-tight drop-shadow-lg">
+            <!-- The main heading for the application, using the script font for branding -->
+            FLEXIT
+        </h1>
+        <!-- Tagline or introductory message -->
+        <p class="font-heading text-3xl md:text-4xl text-flexit-text-light mb-12 leading-relaxed">
+            <!-- A descriptive tagline for the streaming service, using the heading font -->
+            Your cinematic journey begins here.
+        </p>
+        <!-- Call to action buttons -->
+        <div class="flex flex-col md:flex-row justify-center gap-6">
+            <!-- Container for the login and sign up buttons -->
+            <a href="login.html" class="flexit-button flexit-button-primary">
+                <!-- Link to the login page -->
+                Login
+            </a>
+            <a href="signup.html" class="flexit-button flexit-button-secondary">
+                <!-- Link to the sign up page -->
+                Sign Up
+            </a>
+        </div>
+    </main>
+
+    <!-- Placeholder for a simple footer -->
+    <footer class="mt-16 text-sm text-gray-500">
+        <!-- Basic copyright information for the footer -->
+        &copy; 2023 FLEXIT. All rights reserved.
+    </footer>
+</body>
+</html>
